@@ -38,7 +38,7 @@ app.get('/news/:id', (req, res) => {
 });
 
 app.get('/version', (req, res) => {
-  res.json({ version: '1.1.1', deployedVia: 'GitHub push → Livera Server auto-deploy' });
+  res.json({ version: '1.1.2', deployedVia: 'GitHub push → Livera Server auto-deploy' });
 });
 
 app.use((req, res) => {
