@@ -13,7 +13,7 @@ const news = [
 ];
 
 app.get('/', (req, res) => {
-  res.json({ name: 'test-express-server', routes: ['/health', '/news', '/news/:id', '/version'] });
+  res.json({ name: 'test-express-server', routes: ['/health', '/news', '/news/:id', '/version', '/about'] });
 });
 
 app.get('/health', (req, res) => {
@@ -39,6 +39,17 @@ app.get('/news/:id', (req, res) => {
 
 app.get('/version', (req, res) => {
   res.json({ version: '1.1.2', deployedVia: 'GitHub push → Livera Server auto-deploy' });
+});
+
+app.get('/about', (req, res) => {
+  res.json({
+    name: 'Test Express Server',
+    description: 'A small demo API used to test GitHub push-to-deploy on Livera Server.',
+    owner: 'Adam Finastra',
+    hostedOn: 'Livera Server',
+    features: ['Auto-deploy on every push to dev', 'HTTPS with a free Let’s Encrypt certificate', 'Health check at /health'],
+    contact: 'Use the Livera Server portal to manage this app.',
+  });
 });
 
 app.use((req, res) => {
