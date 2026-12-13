@@ -1,0 +1,40 @@
+const express = require('express');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+const startedAt = Date.now();
+
+const news = [
+  { id: 1, title: 'City opens new public library', category: 'Local', author: 'Staff Reporter', publishedAt: '2026-12-10T09:00:00Z', summary: 'The library has 40,000 books and a free study area.' },
+  { id: 2, title: 'Tech company launches solar-powered phone', category: 'Technology', author: 'Tech Desk', publishedAt: '2026-12-11T12:30:00Z', summary: 'The phone charges from sunlight and lasts two days.' },
+  { id: 3, title: 'National team wins the regional cup', category: 'Sports', author: 'Sports Desk', publishedAt: '2026-12-12T18:45:00Z', summary: 'A late goal settled the final 2-1.' },
+  { id: 4, title: 'Rain expected across the coast this weekend', category: 'Weather', author: 'Weather Desk', publishedAt: '2026-12-13T06:15:00Z', summary: 'Light to moderate rain from Saturday morning.' },
+];
+
+app.get('/', (req, res) => {
+  res.json({ name: 'test-express-server', routes: ['/health', '/news'] });
+});
+
+app.get('/health', (req, res) => {
+  const mem = process.memoryUsage();
+  res.json({
+    status: 'ok',
+    uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
+    timestamp: new Date().toISOString(),
+    node: process.version,
+    memoryMB: Math.round(mem.rss / 1048576),
+  });
+});
+
+app.get('/news', (req, res) => {
+  res.json({ count: news.length, news });
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+app.listen(PORT, HOST, () => {
+  console.log(`Server running on http://${HOST}:${PORT}`);
+});
