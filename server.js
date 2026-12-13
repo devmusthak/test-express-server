@@ -13,7 +13,7 @@ const news = [
 ];
 
 app.get('/', (req, res) => {
-  res.json({ name: 'test-express-server', routes: ['/health', '/news'] });
+  res.json({ name: 'test-express-server', routes: ['/health', '/news', '/news/:id', '/version'] });
 });
 
 app.get('/health', (req, res) => {
@@ -29,6 +29,16 @@ app.get('/health', (req, res) => {
 
 app.get('/news', (req, res) => {
   res.json({ count: news.length, news });
+});
+
+app.get('/news/:id', (req, res) => {
+  const item = news.find((n) => n.id === Number(req.params.id));
+  if (!item) return res.status(404).json({ error: 'News not found' });
+  res.json(item);
+});
+
+app.get('/version', (req, res) => {
+  res.json({ version: '1.1.0', deployedVia: 'GitHub push → Livera Server auto-deploy' });
 });
 
 app.use((req, res) => {

@@ -9,5 +9,7 @@ npm start
 
 - `GET /health`: server health
 - `GET /news`: 4 dummy news items
+- `GET /news/:id`: one news item
+- `GET /version`: version info
 
 Uses the `PORT` environment variable (default 3000).
